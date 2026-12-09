@@ -17,6 +17,7 @@ namespace pryExamenFinalP
             InitializeComponent();
         }
 
+
        
         private void frmBuscarSocio_Load(object sender, EventArgs e)
         {
