@@ -1,0 +1,43 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace pryExamenFinalP
+{
+    public partial class Form1 : Form
+    {
+        public Form1()
+        {
+            InitializeComponent();
+        }
+
+        private void agregarNuevosSociosToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            Form formulario = new frmAgregarSocio();
+            formulario.Show();
+        }
+
+        private void buscarSocioToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            Form formulario = new frmBuscarSocio();
+            formulario.Show();
+        }
+
+        private void consultaToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            Form formulario = new frnConsultaSocio();
+            formulario.Show();
+        }
+
+        private void saliToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            Application.Exit();
+        }
+    }
+}
