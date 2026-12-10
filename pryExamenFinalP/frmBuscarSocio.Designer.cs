@@ -34,6 +34,13 @@
             this.btnEliminar = new System.Windows.Forms.Button();
             this.txtDNI = new System.Windows.Forms.TextBox();
             this.grbDtosCli = new System.Windows.Forms.GroupBox();
+            this.cmbBarrio = new System.Windows.Forms.ComboBox();
+            this.cmbAct = new System.Windows.Forms.ComboBox();
+            this.txtDeuda = new System.Windows.Forms.TextBox();
+            this.txtDomicilio = new System.Windows.Forms.TextBox();
+            this.txtNombre = new System.Windows.Forms.TextBox();
+            this.lblBarrio = new System.Windows.Forms.Label();
+            this.lblActividad = new System.Windows.Forms.Label();
             this.lblDomicilio = new System.Windows.Forms.Label();
             this.lblDeuda = new System.Windows.Forms.Label();
             this.lblTitNombre = new System.Windows.Forms.Label();
@@ -41,14 +48,6 @@
             this.lblDni = new System.Windows.Forms.Label();
             this.btnLimpiar = new System.Windows.Forms.Button();
             this.btnGuardar = new System.Windows.Forms.Button();
-            this.label3 = new System.Windows.Forms.Label();
-            this.lblActividad = new System.Windows.Forms.Label();
-            this.lblBarrio = new System.Windows.Forms.Label();
-            this.txtDeuda = new System.Windows.Forms.TextBox();
-            this.txtDomicilio = new System.Windows.Forms.TextBox();
-            this.txtNombre = new System.Windows.Forms.TextBox();
-            this.cmbAct = new System.Windows.Forms.ComboBox();
-            this.cmbBarrio = new System.Windows.Forms.ComboBox();
             ((System.ComponentModel.ISupportInitialize)(this.imag)).BeginInit();
             this.grbDtosCli.SuspendLayout();
             this.SuspendLayout();
@@ -57,7 +56,7 @@
             // 
             this.imag.Image = ((System.Drawing.Image)(resources.GetObject("imag.Image")));
             this.imag.Location = new System.Drawing.Point(0, 1);
-            this.imag.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.imag.Margin = new System.Windows.Forms.Padding(2);
             this.imag.Name = "imag";
             this.imag.Size = new System.Drawing.Size(679, 405);
             this.imag.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
@@ -116,7 +115,69 @@
             this.grbDtosCli.Size = new System.Drawing.Size(636, 187);
             this.grbDtosCli.TabIndex = 54;
             this.grbDtosCli.TabStop = false;
-            this.grbDtosCli.Text = "Datos del cliente:";
+            this.grbDtosCli.Text = "Datos del socio..";
+            // 
+            // cmbBarrio
+            // 
+            this.cmbBarrio.FormattingEnabled = true;
+            this.cmbBarrio.Location = new System.Drawing.Point(132, 123);
+            this.cmbBarrio.Name = "cmbBarrio";
+            this.cmbBarrio.Size = new System.Drawing.Size(180, 21);
+            this.cmbBarrio.TabIndex = 61;
+            // 
+            // cmbAct
+            // 
+            this.cmbAct.FormattingEnabled = true;
+            this.cmbAct.Location = new System.Drawing.Point(447, 33);
+            this.cmbAct.Name = "cmbAct";
+            this.cmbAct.Size = new System.Drawing.Size(180, 21);
+            this.cmbAct.TabIndex = 60;
+            // 
+            // txtDeuda
+            // 
+            this.txtDeuda.Location = new System.Drawing.Point(447, 93);
+            this.txtDeuda.Margin = new System.Windows.Forms.Padding(4);
+            this.txtDeuda.Name = "txtDeuda";
+            this.txtDeuda.Size = new System.Drawing.Size(180, 20);
+            this.txtDeuda.TabIndex = 57;
+            // 
+            // txtDomicilio
+            // 
+            this.txtDomicilio.Location = new System.Drawing.Point(139, 74);
+            this.txtDomicilio.Margin = new System.Windows.Forms.Padding(4);
+            this.txtDomicilio.Name = "txtDomicilio";
+            this.txtDomicilio.Size = new System.Drawing.Size(173, 20);
+            this.txtDomicilio.TabIndex = 58;
+            // 
+            // txtNombre
+            // 
+            this.txtNombre.Location = new System.Drawing.Point(139, 25);
+            this.txtNombre.Margin = new System.Windows.Forms.Padding(4);
+            this.txtNombre.Name = "txtNombre";
+            this.txtNombre.Size = new System.Drawing.Size(173, 20);
+            this.txtNombre.TabIndex = 59;
+            // 
+            // lblBarrio
+            // 
+            this.lblBarrio.AutoSize = true;
+            this.lblBarrio.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblBarrio.Location = new System.Drawing.Point(38, 123);
+            this.lblBarrio.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblBarrio.Name = "lblBarrio";
+            this.lblBarrio.Size = new System.Drawing.Size(49, 16);
+            this.lblBarrio.TabIndex = 19;
+            this.lblBarrio.Text = "Barrio";
+            // 
+            // lblActividad
+            // 
+            this.lblActividad.AutoSize = true;
+            this.lblActividad.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblActividad.Location = new System.Drawing.Point(361, 34);
+            this.lblActividad.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblActividad.Name = "lblActividad";
+            this.lblActividad.Size = new System.Drawing.Size(72, 16);
+            this.lblActividad.TabIndex = 18;
+            this.lblActividad.Text = "Actividad";
             // 
             // lblDomicilio
             // 
@@ -198,77 +259,6 @@
             this.btnGuardar.UseVisualStyleBackColor = true;
             this.btnGuardar.Click += new System.EventHandler(this.button1_Click);
             // 
-            // label3
-            // 
-            this.label3.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
-            this.label3.Location = new System.Drawing.Point(595, 1);
-            this.label3.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(75, 24);
-            this.label3.TabIndex = 15;
-            // 
-            // lblActividad
-            // 
-            this.lblActividad.AutoSize = true;
-            this.lblActividad.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblActividad.Location = new System.Drawing.Point(361, 34);
-            this.lblActividad.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.lblActividad.Name = "lblActividad";
-            this.lblActividad.Size = new System.Drawing.Size(72, 16);
-            this.lblActividad.TabIndex = 18;
-            this.lblActividad.Text = "Actividad";
-            // 
-            // lblBarrio
-            // 
-            this.lblBarrio.AutoSize = true;
-            this.lblBarrio.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblBarrio.Location = new System.Drawing.Point(38, 123);
-            this.lblBarrio.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.lblBarrio.Name = "lblBarrio";
-            this.lblBarrio.Size = new System.Drawing.Size(49, 16);
-            this.lblBarrio.TabIndex = 19;
-            this.lblBarrio.Text = "Barrio";
-            // 
-            // txtDeuda
-            // 
-            this.txtDeuda.Location = new System.Drawing.Point(447, 93);
-            this.txtDeuda.Margin = new System.Windows.Forms.Padding(4);
-            this.txtDeuda.Name = "txtDeuda";
-            this.txtDeuda.Size = new System.Drawing.Size(180, 20);
-            this.txtDeuda.TabIndex = 57;
-            // 
-            // txtDomicilio
-            // 
-            this.txtDomicilio.Location = new System.Drawing.Point(139, 74);
-            this.txtDomicilio.Margin = new System.Windows.Forms.Padding(4);
-            this.txtDomicilio.Name = "txtDomicilio";
-            this.txtDomicilio.Size = new System.Drawing.Size(173, 20);
-            this.txtDomicilio.TabIndex = 58;
-            // 
-            // txtNombre
-            // 
-            this.txtNombre.Location = new System.Drawing.Point(139, 25);
-            this.txtNombre.Margin = new System.Windows.Forms.Padding(4);
-            this.txtNombre.Name = "txtNombre";
-            this.txtNombre.Size = new System.Drawing.Size(173, 20);
-            this.txtNombre.TabIndex = 59;
-            // 
-            // cmbAct
-            // 
-            this.cmbAct.FormattingEnabled = true;
-            this.cmbAct.Location = new System.Drawing.Point(447, 33);
-            this.cmbAct.Name = "cmbAct";
-            this.cmbAct.Size = new System.Drawing.Size(180, 21);
-            this.cmbAct.TabIndex = 60;
-            // 
-            // cmbBarrio
-            // 
-            this.cmbBarrio.FormattingEnabled = true;
-            this.cmbBarrio.Location = new System.Drawing.Point(132, 123);
-            this.cmbBarrio.Name = "cmbBarrio";
-            this.cmbBarrio.Size = new System.Drawing.Size(180, 21);
-            this.cmbBarrio.TabIndex = 61;
-            // 
             // frmBuscarSocio
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -278,13 +268,12 @@
             this.Controls.Add(this.txtDNI);
             this.Controls.Add(this.grbDtosCli);
             this.Controls.Add(this.btnBuscar);
-            this.Controls.Add(this.label3);
             this.Controls.Add(this.lblDni);
             this.Controls.Add(this.btnModificar);
             this.Controls.Add(this.btnEliminar);
             this.Controls.Add(this.btnLimpiar);
             this.Controls.Add(this.imag);
-            this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.Margin = new System.Windows.Forms.Padding(2);
             this.Name = "frmBuscarSocio";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Buscar un socio";
@@ -313,7 +302,6 @@
         private System.Windows.Forms.Button btnGuardar;
         private System.Windows.Forms.Label lblBarrio;
         private System.Windows.Forms.Label lblActividad;
-        private System.Windows.Forms.Label label3;
         private System.Windows.Forms.TextBox txtDeuda;
         private System.Windows.Forms.TextBox txtDomicilio;
         private System.Windows.Forms.TextBox txtNombre;

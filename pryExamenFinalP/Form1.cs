@@ -39,5 +39,11 @@ namespace pryExamenFinalP
         {
             Application.Exit();
         }
+
+        private void listadoDeTodosLosSociosToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            Form formulario = new frmListadoSocios();
+            formulario.Show();
+        }
     }
 }

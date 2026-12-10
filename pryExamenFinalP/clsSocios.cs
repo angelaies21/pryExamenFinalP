@@ -2,6 +2,9 @@
 using System.Collections.Generic;
 using System.Data;
 using System.Data.OleDb;
+using System.Drawing;
+using System.Drawing.Printing;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -28,6 +31,39 @@ namespace pryExamenFinalP
         private int idBarrio;
         private int idActividad;
         private decimal deuda;
+
+
+        private Int32 cantidad;
+        private Decimal mayorDeuda;
+        private Decimal menorDeuda;
+        private Decimal promedioDeuda;
+        private Decimal totalDeuda;
+
+        public Decimal MayorDeuda
+        {
+            get { return mayorDeuda; }
+        }
+
+        public Decimal MenorDeuda
+        {
+            get { return menorDeuda; }
+        }
+
+        public Decimal PromedioDeuda
+        {
+            get { return promedioDeuda; }
+        }
+
+        public Decimal TotalDeuda
+        {
+            get { return totalDeuda; }
+        }
+
+
+
+
+
+
 
         public Int32 DNI
         {
@@ -350,6 +386,348 @@ namespace pryExamenFinalP
         }
 
 
+        public void Listar(DataGridView Grilla)
+        {
+            try
+            {
+                conexion.ConnectionString = CadenaConexion;
+                conexion.Open();
+
+                comando.Connection = conexion;
+                comando.CommandType = CommandType.TableDirect;
+                comando.CommandText = Tabla;
+
+                OleDbDataReader DR = comando.ExecuteReader();
+
+                Grilla.Rows.Clear();
+
+                if (DR.HasRows)
+                {
+                    while (DR.Read())
+                    {
+                        Grilla.Rows.Add(
+                            DR.GetInt32(0),
+                            DR.GetString(1),
+                            DR.GetString(2),
+                            DR.GetInt32(3),
+                            DR.GetInt32(4),
+                            DR.GetDecimal(5)
+                        );
+                    }
+                }
+
+                DR.Close();
+                conexion.Close();
+            }
+            catch (Exception e)
+            {
+                MessageBox.Show(e.ToString());
+            }
+            finally
+            {
+                conexion.Close();
+            }
+        }
+
+
+        public void BuscarNombre(String Nombre)
+        {
+            try
+            {
+                conexion.ConnectionString = CadenaConexion;
+                conexion.Open();
+
+                comando.Connection = conexion;
+                comando.CommandType = CommandType.TableDirect;
+                comando.CommandText = Tabla;
+
+                OleDbDataReader DR = comando.ExecuteReader();
+
+                if (DR.HasRows)
+                {
+                    while (DR.Read())
+                    {
+                        if (DR.GetString(1) == Nombre)
+                        {
+                            dni = DR.GetInt32(0);
+                            nombre = DR.GetString(1);
+                            domicilio = DR.GetString(2);
+                            idBarrio = DR.GetInt32(3);
+                            idActividad = DR.GetInt32(4);
+                            deuda = DR.GetDecimal(5);
+                        }
+                    }
+                }
+
+                DR.Close();
+                conexion.Close();
+            }
+
+            catch (Exception e)
+            {
+                MessageBox.Show(e.ToString());
+            }
+            finally
+            {
+                conexion.Close();
+            }
+        }
+
+
+
+        public void CargarNombres(ComboBox Combo)
+        {
+            try
+            {
+                conexion.ConnectionString = CadenaConexion;
+                conexion.Open();
+
+                comando.Connection = conexion;
+                comando.CommandType = CommandType.TableDirect;
+                comando.CommandText = Tabla;
+
+                OleDbDataReader DR = comando.ExecuteReader();
+
+                Combo.Items.Clear();
+
+                while (DR.Read())
+                {
+                    Combo.Items.Add(DR.GetString(1));
+                }
+
+                DR.Close();
+                conexion.Close();
+            }
+            catch (Exception e)
+            {
+                MessageBox.Show(e.ToString());
+            }
+        }
+
+
+
+        public void ListarSocios(DataGridView Grilla)
+        {
+            try
+            { 
+                conexion.ConnectionString = CadenaConexion;
+                conexion.Open();
+
+                comando.Connection = conexion;
+                comando.CommandType = CommandType.TableDirect;
+                comando.CommandText = Tabla;
+
+                OleDbDataReader DR = comando.ExecuteReader();
+                Grilla.Rows.Clear();
+
+                cantidad = 0;
+                totalDeuda = 0;
+                mayorDeuda = 0;
+                menorDeuda = 0;
+
+                if (DR.HasRows)
+                {
+                    while (DR.Read())
+                    {
+                        Decimal deudaSocio = DR.GetDecimal(5);
+
+                        Grilla.Rows.Add(
+                            DR.GetInt32(0),
+                            DR.GetString(1),
+                            deudaSocio
+                        );
+
+                        if (cantidad == 0)
+                        {
+                            mayorDeuda = deudaSocio;
+                            menorDeuda = deudaSocio;
+                        }
+                        else
+                        {
+                            if (deudaSocio > mayorDeuda)
+                                mayorDeuda = deudaSocio;
+
+                            if (deudaSocio < menorDeuda)
+                                menorDeuda = deudaSocio;
+                        }
+
+                        totalDeuda = totalDeuda + deudaSocio;
+                        cantidad++;
+                    }
+                }
+
+                if (cantidad > 0)
+                    promedioDeuda = totalDeuda / cantidad;
+                else
+                    promedioDeuda = 0;
+
+                DR.Close();
+                conexion.Close();
+            }
+            catch (Exception e)
+            {
+                MessageBox.Show(e.ToString());
+            }
+            finally
+            {
+                conexion.Close();
+            }
+        }
+
+
+        public void ExportarSocios(String NombreArchivo)
+        {
+            try
+            {
+                conexion.ConnectionString = CadenaConexion;
+                conexion.Open();
+
+                comando.Connection = conexion;
+                comando.CommandType = CommandType.TableDirect;
+                comando.CommandText = Tabla;
+
+                OleDbDataReader DR = comando.ExecuteReader();
+                StreamWriter AD = new StreamWriter(NombreArchivo, false, Encoding.UTF8);
+
+                AD.WriteLine("Listado de Socios");
+                AD.WriteLine("DNI;Nombre;Deuda");
+
+                if (DR.HasRows)
+                {
+                    while (DR.Read())
+                    {
+                        AD.Write(DR.GetInt32(0));
+                        AD.Write(";");
+                        AD.Write(DR.GetString(1));
+                        AD.Write(";");
+                        AD.WriteLine(DR.GetDecimal(5));
+                    }
+                }
+
+                DR.Close();
+                AD.Close();
+                conexion.Close();
+            }
+            catch (Exception e)
+            {
+                MessageBox.Show(e.ToString());
+            }
+            finally
+            {
+                conexion.Close();
+            }
+        }
+
+
+        public void ReporteSociosCuadroDialogo(string NombreArchivo)
+        {
+            try
+            {
+                conexion.ConnectionString = CadenaConexion;
+                conexion.Open();
+
+                comando.Connection = conexion;
+                comando.CommandType = CommandType.TableDirect;
+                comando.CommandText = Tabla;
+
+                OleDbDataReader DR = comando.ExecuteReader();
+
+                StreamWriter AD = new StreamWriter(NombreArchivo, false, Encoding.UTF8);
+
+                AD.WriteLine("Listado de Socios\n");
+                AD.WriteLine("DNI;Nombre;Deuda");
+
+                if (DR.HasRows)
+                {
+                    while (DR.Read())
+                    {
+                        AD.Write(DR.GetInt32(0));
+                        AD.Write(";");
+                        AD.Write(DR.GetString(1));
+                        AD.Write(";");
+                        AD.WriteLine(DR.GetDecimal(5));
+                    }
+                }
+
+                DR.Close();
+                AD.Close();
+            }
+            catch (Exception e)
+            {
+                MessageBox.Show(e.ToString());
+            }
+            finally
+            {
+                conexion.Close();
+            }
+        }
+
+
+        public void Imprimir(PrintPageEventArgs reporte)
+        {
+            try
+            {
+                Font LetraTitulo1 = new Font("Arial", 20);
+                Font LetraTitulo2 = new Font("Arial", 12);
+                Font LetraTexto = new Font("Arial", 8);
+
+                Int32 f = 200;
+
+                reporte.Graphics.DrawString("Listado de Socios",
+                    LetraTitulo1, Brushes.Red, 100, 100);
+
+                reporte.Graphics.DrawString("DNI",
+                    LetraTitulo2, Brushes.Blue, 100, 180);
+
+                reporte.Graphics.DrawString("Nombre",
+                    LetraTitulo2, Brushes.Blue, 250, 180);
+
+                reporte.Graphics.DrawString("Deuda",
+                    LetraTitulo2, Brushes.Blue, 450, 180);
+
+                conexion.ConnectionString = CadenaConexion;
+                conexion.Open();
+
+                comando.Connection = conexion;
+                comando.CommandType = CommandType.TableDirect;
+                comando.CommandText = Tabla;
+
+                adaptador = new OleDbDataAdapter(comando);
+
+                DataSet DS = new DataSet();
+                adaptador.Fill(DS, Tabla);
+
+                if (DS.Tables[Tabla].Rows.Count > 0)
+                {
+                    foreach (DataRow fila in DS.Tables[Tabla].Rows)
+                    {
+                        reporte.Graphics.DrawString(
+                            fila[0].ToString(),
+                            LetraTexto, Brushes.Black, 100, f);
+
+                        reporte.Graphics.DrawString(
+                            fila[1].ToString(),
+                            LetraTexto, Brushes.Black, 250, f);
+
+                        reporte.Graphics.DrawString(
+                            fila[2].ToString(),
+                            LetraTexto, Brushes.Black, 450, f);
+
+                        f = f + 15;
+                    }
+                }
+            }
+            catch (Exception e)
+            {
+                MessageBox.Show(e.ToString());
+            }
+            finally
+            {
+                conexion.Close();
+            }
+        }
+
+
 
 
 
@@ -361,3 +739,4 @@ namespace pryExamenFinalP
 
     }
 }
+

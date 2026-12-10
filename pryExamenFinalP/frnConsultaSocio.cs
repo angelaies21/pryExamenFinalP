@@ -18,57 +18,33 @@ namespace pryExamenFinalP
             InitializeComponent();
         }
 
-        clsSocios socio = new clsSocios();
-
         private void frnConsultaSocio_Load(object sender, EventArgs e)
         {
-            
+            clsSocios ad = new clsSocios();
+            ad.CargarNombres(cmbNombre);
         }
 
         private void btnBuscar_Click(object sender, EventArgs e)
         {
-            if (txtdni.Text == "")
-            {
-                MessageBox.Show("Ingrese un DNI");
-                return;
-            }
+            clsSocios ad = new clsSocios();
 
-            socio.Buscar(Convert.ToInt32(txtdni.Text));
+            ad.BuscarNombre(cmbNombre.Text);
 
-            if (socio.DNI == 0)
-            {
-                MessageBox.Show("El socio no existe");
-
-                lblDNI.Text = "";
-                lblNom.Text = "";
-                lblDom.Text = "";
-                lblbarrioo.Text = "";
-                lblact.Text = "";
-                lblDeu.Text = "";
-
-                return;
-            }
-
-            lblDNI.Text = socio.DNI.ToString();
-            lblNom.Text = socio.Nombre;
-            lblDom.Text = socio.Domicilio;
-            lblbarrioo.Text = socio.BuscarBarrio(socio.IdBarrio);
-            lblact.Text = socio.BuscarActividad(socio.IdActividad);
-            lblDeu.Text = socio.Deuda.ToString();
+            txtDNII.Text = ad.DNI.ToString();
+            txtDomicilio.Text = ad.Domicilio;
+            txtBarrio.Text = ad.IdBarrio.ToString();
+            txtActividad.Text = ad.IdActividad.ToString();
+            txtDeuda.Text = ad.Deuda.ToString();
         }
 
         private void btnLimpiar_Click(object sender, EventArgs e)
         {
-            txtdni.Clear();
-
-            lblDNI.Text = "";
-            lblNom.Text = "";
-            lblDom.Text = "";
-            lblbarrioo.Text = "";
-            lblact.Text = "";
-            lblDeu.Text = "";
-
-            txtdni.Focus();
+            cmbNombre.Text = "";
+            txtDNII.Clear();
+            txtDomicilio.Clear();
+            txtBarrio.Clear();
+            txtActividad.Clear();
+            txtDeuda.Clear();
         }
     }
 }

@@ -65,6 +65,18 @@
     <Compile Include="frmBuscarSocio.Designer.cs">
       <DependentUpon>frmBuscarSocio.cs</DependentUpon>
     </Compile>
+    <Compile Include="frmDeudores.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmDeudores.Designer.cs">
+      <DependentUpon>frmDeudores.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmListadoSocios.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmListadoSocios.Designer.cs">
+      <DependentUpon>frmListadoSocios.cs</DependentUpon>
+    </Compile>
     <Compile Include="frnConsultaSocio.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -81,6 +93,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="frmBuscarSocio.resx">
       <DependentUpon>frmBuscarSocio.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmDeudores.resx">
+      <DependentUpon>frmDeudores.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmListadoSocios.resx">
+      <DependentUpon>frmListadoSocios.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frnConsultaSocio.resx">
       <DependentUpon>frnConsultaSocio.cs</DependentUpon>
