@@ -139,18 +139,21 @@
             this.listadoDeSociosDeudoresToolStripMenuItem.Name = "listadoDeSociosDeudoresToolStripMenuItem";
             this.listadoDeSociosDeudoresToolStripMenuItem.Size = new System.Drawing.Size(254, 22);
             this.listadoDeSociosDeudoresToolStripMenuItem.Text = "Listado de socios deudores";
+            this.listadoDeSociosDeudoresToolStripMenuItem.Click += new System.EventHandler(this.listadoDeSociosDeudoresToolStripMenuItem_Click);
             // 
             // listadoDeSociosDeUnaActividadToolStripMenuItem
             // 
             this.listadoDeSociosDeUnaActividadToolStripMenuItem.Name = "listadoDeSociosDeUnaActividadToolStripMenuItem";
             this.listadoDeSociosDeUnaActividadToolStripMenuItem.Size = new System.Drawing.Size(254, 22);
             this.listadoDeSociosDeUnaActividadToolStripMenuItem.Text = "Listado de socios de una actividad";
+            this.listadoDeSociosDeUnaActividadToolStripMenuItem.Click += new System.EventHandler(this.listadoDeSociosDeUnaActividadToolStripMenuItem_Click);
             // 
             // listadoDeSociosDeUnBarrioToolStripMenuItem
             // 
             this.listadoDeSociosDeUnBarrioToolStripMenuItem.Name = "listadoDeSociosDeUnBarrioToolStripMenuItem";
             this.listadoDeSociosDeUnBarrioToolStripMenuItem.Size = new System.Drawing.Size(254, 22);
             this.listadoDeSociosDeUnBarrioToolStripMenuItem.Text = "Listado de socios de un barrio";
+            this.listadoDeSociosDeUnBarrioToolStripMenuItem.Click += new System.EventHandler(this.listadoDeSociosDeUnBarrioToolStripMenuItem_Click);
             // 
             // Form1
             // 

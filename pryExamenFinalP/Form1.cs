@@ -45,5 +45,23 @@ namespace pryExamenFinalP
             Form formulario = new frmListadoSocios();
             formulario.Show();
         }
+
+        private void listadoDeSociosDeudoresToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            Form formulario = new frmDeudores();
+            formulario.Show();
+        }
+
+        private void listadoDeSociosDeUnaActividadToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            Form formulario = new frmListadoAct();
+            formulario.Show();
+        }
+
+        private void listadoDeSociosDeUnBarrioToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            Form formulario = new frmListadoBarrio();
+            formulario.Show();
+        }
     }
 }

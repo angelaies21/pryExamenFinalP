@@ -71,6 +71,18 @@
     <Compile Include="frmDeudores.Designer.cs">
       <DependentUpon>frmDeudores.cs</DependentUpon>
     </Compile>
+    <Compile Include="frmListadoAct.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmListadoAct.Designer.cs">
+      <DependentUpon>frmListadoAct.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmListadoBarrio.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmListadoBarrio.Designer.cs">
+      <DependentUpon>frmListadoBarrio.cs</DependentUpon>
+    </Compile>
     <Compile Include="frmListadoSocios.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -96,6 +108,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="frmDeudores.resx">
       <DependentUpon>frmDeudores.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmListadoAct.resx">
+      <DependentUpon>frmListadoAct.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmListadoBarrio.resx">
+      <DependentUpon>frmListadoBarrio.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmListadoSocios.resx">
       <DependentUpon>frmListadoSocios.cs</DependentUpon>

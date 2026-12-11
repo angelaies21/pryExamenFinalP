@@ -30,105 +30,167 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmDeudores));
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
+            this.btnImprimir = new System.Windows.Forms.Button();
+            this.btnExportar = new System.Windows.Forms.Button();
+            this.grbTotalDeu = new System.Windows.Forms.GroupBox();
+            this.txtTotalDeuda = new System.Windows.Forms.TextBox();
+            this.lblTotDeu = new System.Windows.Forms.Label();
+            this.txtPromedio = new System.Windows.Forms.TextBox();
+            this.lblPromDeu = new System.Windows.Forms.Label();
+            this.txtMenor = new System.Windows.Forms.TextBox();
+            this.lblMenDeu = new System.Windows.Forms.Label();
+            this.txtMayor = new System.Windows.Forms.TextBox();
+            this.lblMayDeu = new System.Windows.Forms.Label();
             this.btnListar = new System.Windows.Forms.Button();
-            this.lblPromedio = new System.Windows.Forms.Label();
-            this.lblCantidad = new System.Windows.Forms.Label();
-            this.lblTotal = new System.Windows.Forms.Label();
-            this.label3 = new System.Windows.Forms.Label();
-            this.label2 = new System.Windows.Forms.Label();
-            this.lblT = new System.Windows.Forms.Label();
             this.dgvDeudores = new System.Windows.Forms.DataGridView();
             this.Column1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Column2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column3 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column4 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column5 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Column6 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.printDocument1 = new System.Drawing.Printing.PrintDocument();
+            this.sfdExportar = new System.Windows.Forms.SaveFileDialog();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
+            this.grbTotalDeu.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvDeudores)).BeginInit();
-            this.groupBox1.SuspendLayout();
             this.SuspendLayout();
             // 
             // pictureBox1
             // 
             this.pictureBox1.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox1.Image")));
-            this.pictureBox1.Location = new System.Drawing.Point(1, 2);
+            this.pictureBox1.Location = new System.Drawing.Point(2, 3);
+            this.pictureBox1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(726, 529);
+            this.pictureBox1.Size = new System.Drawing.Size(689, 651);
             this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.pictureBox1.TabIndex = 0;
             this.pictureBox1.TabStop = false;
             // 
+            // btnImprimir
+            // 
+            this.btnImprimir.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnImprimir.Location = new System.Drawing.Point(250, 554);
+            this.btnImprimir.Margin = new System.Windows.Forms.Padding(4);
+            this.btnImprimir.Name = "btnImprimir";
+            this.btnImprimir.Size = new System.Drawing.Size(161, 39);
+            this.btnImprimir.TabIndex = 17;
+            this.btnImprimir.Text = "Imprimir";
+            this.btnImprimir.UseVisualStyleBackColor = true;
+            this.btnImprimir.Click += new System.EventHandler(this.btnImprimir_Click);
+            // 
+            // btnExportar
+            // 
+            this.btnExportar.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnExportar.Location = new System.Drawing.Point(36, 554);
+            this.btnExportar.Margin = new System.Windows.Forms.Padding(4);
+            this.btnExportar.Name = "btnExportar";
+            this.btnExportar.Size = new System.Drawing.Size(161, 39);
+            this.btnExportar.TabIndex = 16;
+            this.btnExportar.Text = "Exportar";
+            this.btnExportar.UseVisualStyleBackColor = true;
+            this.btnExportar.Click += new System.EventHandler(this.btnExportar_Click);
+            // 
+            // grbTotalDeu
+            // 
+            this.grbTotalDeu.BackColor = System.Drawing.Color.LightSteelBlue;
+            this.grbTotalDeu.Controls.Add(this.txtTotalDeuda);
+            this.grbTotalDeu.Controls.Add(this.lblTotDeu);
+            this.grbTotalDeu.Controls.Add(this.txtPromedio);
+            this.grbTotalDeu.Controls.Add(this.lblPromDeu);
+            this.grbTotalDeu.Controls.Add(this.txtMenor);
+            this.grbTotalDeu.Controls.Add(this.lblMenDeu);
+            this.grbTotalDeu.Controls.Add(this.txtMayor);
+            this.grbTotalDeu.Controls.Add(this.lblMayDeu);
+            this.grbTotalDeu.Location = new System.Drawing.Point(144, 312);
+            this.grbTotalDeu.Margin = new System.Windows.Forms.Padding(4);
+            this.grbTotalDeu.Name = "grbTotalDeu";
+            this.grbTotalDeu.Padding = new System.Windows.Forms.Padding(4);
+            this.grbTotalDeu.Size = new System.Drawing.Size(379, 196);
+            this.grbTotalDeu.TabIndex = 15;
+            this.grbTotalDeu.TabStop = false;
+            this.grbTotalDeu.Text = "Totales de deudas";
+            // 
+            // txtTotalDeuda
+            // 
+            this.txtTotalDeuda.Location = new System.Drawing.Point(171, 155);
+            this.txtTotalDeuda.Margin = new System.Windows.Forms.Padding(4);
+            this.txtTotalDeuda.Name = "txtTotalDeuda";
+            this.txtTotalDeuda.Size = new System.Drawing.Size(168, 22);
+            this.txtTotalDeuda.TabIndex = 7;
+            // 
+            // lblTotDeu
+            // 
+            this.lblTotDeu.AutoSize = true;
+            this.lblTotDeu.Location = new System.Drawing.Point(37, 161);
+            this.lblTotDeu.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblTotDeu.Name = "lblTotDeu";
+            this.lblTotDeu.Size = new System.Drawing.Size(80, 16);
+            this.lblTotDeu.TabIndex = 6;
+            this.lblTotDeu.Text = "Total deuda";
+            // 
+            // txtPromedio
+            // 
+            this.txtPromedio.Location = new System.Drawing.Point(171, 114);
+            this.txtPromedio.Margin = new System.Windows.Forms.Padding(4);
+            this.txtPromedio.Name = "txtPromedio";
+            this.txtPromedio.Size = new System.Drawing.Size(168, 22);
+            this.txtPromedio.TabIndex = 5;
+            // 
+            // lblPromDeu
+            // 
+            this.lblPromDeu.AutoSize = true;
+            this.lblPromDeu.Location = new System.Drawing.Point(37, 123);
+            this.lblPromDeu.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblPromDeu.Name = "lblPromDeu";
+            this.lblPromDeu.Size = new System.Drawing.Size(108, 16);
+            this.lblPromDeu.TabIndex = 4;
+            this.lblPromDeu.Text = "Promedio deuda";
+            // 
+            // txtMenor
+            // 
+            this.txtMenor.Location = new System.Drawing.Point(171, 76);
+            this.txtMenor.Margin = new System.Windows.Forms.Padding(4);
+            this.txtMenor.Name = "txtMenor";
+            this.txtMenor.Size = new System.Drawing.Size(168, 22);
+            this.txtMenor.TabIndex = 3;
+            // 
+            // lblMenDeu
+            // 
+            this.lblMenDeu.AutoSize = true;
+            this.lblMenDeu.Location = new System.Drawing.Point(37, 85);
+            this.lblMenDeu.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblMenDeu.Name = "lblMenDeu";
+            this.lblMenDeu.Size = new System.Drawing.Size(89, 16);
+            this.lblMenDeu.TabIndex = 2;
+            this.lblMenDeu.Text = "Menor Deuda";
+            // 
+            // txtMayor
+            // 
+            this.txtMayor.Location = new System.Drawing.Point(171, 36);
+            this.txtMayor.Margin = new System.Windows.Forms.Padding(4);
+            this.txtMayor.Name = "txtMayor";
+            this.txtMayor.Size = new System.Drawing.Size(168, 22);
+            this.txtMayor.TabIndex = 1;
+            // 
+            // lblMayDeu
+            // 
+            this.lblMayDeu.AutoSize = true;
+            this.lblMayDeu.Location = new System.Drawing.Point(37, 39);
+            this.lblMayDeu.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblMayDeu.Name = "lblMayDeu";
+            this.lblMayDeu.Size = new System.Drawing.Size(87, 16);
+            this.lblMayDeu.TabIndex = 0;
+            this.lblMayDeu.Text = "Mayor deuda";
+            // 
             // btnListar
             // 
-            this.btnListar.Location = new System.Drawing.Point(514, 475);
+            this.btnListar.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnListar.Location = new System.Drawing.Point(456, 554);
             this.btnListar.Margin = new System.Windows.Forms.Padding(4);
             this.btnListar.Name = "btnListar";
-            this.btnListar.Size = new System.Drawing.Size(185, 28);
-            this.btnListar.TabIndex = 15;
+            this.btnListar.Size = new System.Drawing.Size(161, 39);
+            this.btnListar.TabIndex = 14;
             this.btnListar.Text = "Listar";
             this.btnListar.UseVisualStyleBackColor = true;
-            // 
-            // lblPromedio
-            // 
-            this.lblPromedio.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
-            this.lblPromedio.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblPromedio.Location = new System.Drawing.Point(151, 113);
-            this.lblPromedio.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.lblPromedio.Name = "lblPromedio";
-            this.lblPromedio.Size = new System.Drawing.Size(157, 28);
-            this.lblPromedio.TabIndex = 14;
-            // 
-            // lblCantidad
-            // 
-            this.lblCantidad.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
-            this.lblCantidad.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblCantidad.Location = new System.Drawing.Point(148, 72);
-            this.lblCantidad.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.lblCantidad.Name = "lblCantidad";
-            this.lblCantidad.Size = new System.Drawing.Size(160, 28);
-            this.lblCantidad.TabIndex = 13;
-            // 
-            // lblTotal
-            // 
-            this.lblTotal.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
-            this.lblTotal.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblTotal.Location = new System.Drawing.Point(150, 32);
-            this.lblTotal.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.lblTotal.Name = "lblTotal";
-            this.lblTotal.Size = new System.Drawing.Size(158, 28);
-            this.lblTotal.TabIndex = 12;
-            // 
-            // label3
-            // 
-            this.label3.AutoSize = true;
-            this.label3.Location = new System.Drawing.Point(24, 114);
-            this.label3.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(102, 13);
-            this.label3.TabIndex = 11;
-            this.label3.Text = "Promedio de deuda:";
-            // 
-            // label2
-            // 
-            this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(24, 73);
-            this.label2.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(106, 13);
-            this.label2.TabIndex = 10;
-            this.label2.Text = "Cantidad de clientes:";
-            // 
-            // lblT
-            // 
-            this.lblT.AutoSize = true;
-            this.lblT.Location = new System.Drawing.Point(24, 33);
-            this.lblT.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.lblT.Name = "lblT";
-            this.lblT.Size = new System.Drawing.Size(82, 13);
-            this.lblT.TabIndex = 9;
-            this.lblT.Text = "Total de deuda:";
+            this.btnListar.Click += new System.EventHandler(this.btnListar_Click);
             // 
             // dgvDeudores
             // 
@@ -137,75 +199,57 @@
             this.dgvDeudores.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.Column1,
             this.Column2,
-            this.Column3,
-            this.Column4,
-            this.Column5,
             this.Column6});
-            this.dgvDeudores.Location = new System.Drawing.Point(29, 26);
+            this.dgvDeudores.Location = new System.Drawing.Point(36, 34);
+            this.dgvDeudores.Margin = new System.Windows.Forms.Padding(4);
             this.dgvDeudores.Name = "dgvDeudores";
-            this.dgvDeudores.Size = new System.Drawing.Size(687, 228);
-            this.dgvDeudores.TabIndex = 16;
+            this.dgvDeudores.RowHeadersWidth = 51;
+            this.dgvDeudores.Size = new System.Drawing.Size(623, 250);
+            this.dgvDeudores.TabIndex = 13;
             // 
             // Column1
             // 
             this.Column1.HeaderText = "DNI";
+            this.Column1.MinimumWidth = 6;
             this.Column1.Name = "Column1";
+            this.Column1.Width = 125;
             // 
             // Column2
             // 
             this.Column2.HeaderText = "Nombre";
+            this.Column2.MinimumWidth = 6;
             this.Column2.Name = "Column2";
-            // 
-            // Column3
-            // 
-            this.Column3.HeaderText = "Domicilio";
-            this.Column3.Name = "Column3";
-            // 
-            // Column4
-            // 
-            this.Column4.HeaderText = "Barrio";
-            this.Column4.Name = "Column4";
-            // 
-            // Column5
-            // 
-            this.Column5.HeaderText = "Actividad";
-            this.Column5.Name = "Column5";
+            this.Column2.Width = 125;
             // 
             // Column6
             // 
             this.Column6.HeaderText = "Deuda";
+            this.Column6.MinimumWidth = 6;
             this.Column6.Name = "Column6";
+            this.Column6.Width = 125;
             // 
-            // groupBox1
+            // printDocument1
             // 
-            this.groupBox1.Controls.Add(this.lblPromedio);
-            this.groupBox1.Controls.Add(this.lblT);
-            this.groupBox1.Controls.Add(this.label2);
-            this.groupBox1.Controls.Add(this.label3);
-            this.groupBox1.Controls.Add(this.lblCantidad);
-            this.groupBox1.Controls.Add(this.lblTotal);
-            this.groupBox1.Location = new System.Drawing.Point(391, 284);
-            this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Size = new System.Drawing.Size(315, 170);
-            this.groupBox1.TabIndex = 17;
-            this.groupBox1.TabStop = false;
-            this.groupBox1.Text = "groupBox1";
+            this.printDocument1.PrintPage += new System.Drawing.Printing.PrintPageEventHandler(this.printDocument1_PrintPage);
             // 
             // frmDeudores
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(728, 530);
-            this.Controls.Add(this.groupBox1);
-            this.Controls.Add(this.dgvDeudores);
+            this.ClientSize = new System.Drawing.Size(689, 652);
+            this.Controls.Add(this.btnImprimir);
+            this.Controls.Add(this.btnExportar);
+            this.Controls.Add(this.grbTotalDeu);
             this.Controls.Add(this.btnListar);
+            this.Controls.Add(this.dgvDeudores);
             this.Controls.Add(this.pictureBox1);
+            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.Name = "frmDeudores";
             this.Text = "Socios deudores";
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
+            this.grbTotalDeu.ResumeLayout(false);
+            this.grbTotalDeu.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvDeudores)).EndInit();
-            this.groupBox1.ResumeLayout(false);
-            this.groupBox1.PerformLayout();
             this.ResumeLayout(false);
 
         }
@@ -213,20 +257,23 @@
         #endregion
 
         private System.Windows.Forms.PictureBox pictureBox1;
+        private System.Windows.Forms.Button btnImprimir;
+        private System.Windows.Forms.Button btnExportar;
+        private System.Windows.Forms.GroupBox grbTotalDeu;
+        private System.Windows.Forms.TextBox txtTotalDeuda;
+        private System.Windows.Forms.Label lblTotDeu;
+        private System.Windows.Forms.TextBox txtPromedio;
+        private System.Windows.Forms.Label lblPromDeu;
+        private System.Windows.Forms.TextBox txtMenor;
+        private System.Windows.Forms.Label lblMenDeu;
+        private System.Windows.Forms.TextBox txtMayor;
+        private System.Windows.Forms.Label lblMayDeu;
         private System.Windows.Forms.Button btnListar;
-        private System.Windows.Forms.Label lblPromedio;
-        private System.Windows.Forms.Label lblCantidad;
-        private System.Windows.Forms.Label lblTotal;
-        private System.Windows.Forms.Label label3;
-        private System.Windows.Forms.Label label2;
-        private System.Windows.Forms.Label lblT;
         private System.Windows.Forms.DataGridView dgvDeudores;
         private System.Windows.Forms.DataGridViewTextBoxColumn Column1;
         private System.Windows.Forms.DataGridViewTextBoxColumn Column2;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Column3;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Column4;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Column5;
         private System.Windows.Forms.DataGridViewTextBoxColumn Column6;
-        private System.Windows.Forms.GroupBox groupBox1;
+        private System.Drawing.Printing.PrintDocument printDocument1;
+        private System.Windows.Forms.SaveFileDialog sfdExportar;
     }
 }
