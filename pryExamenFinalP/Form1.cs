@@ -63,5 +63,12 @@ namespace pryExamenFinalP
             Form formulario = new frmListadoBarrio();
             formulario.Show();
         }
+
+        private void acercaDelDesarrollladorDlSistemaToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            MessageBox.Show("Sistema de gestión de socios.", "Acerca del sistema");
+        }
+
+
     }
 }

@@ -204,7 +204,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(581, 511);
+            this.ClientSize = new System.Drawing.Size(582, 511);
             this.Controls.Add(this.btnImprimir);
             this.Controls.Add(this.btnExportar);
             this.Controls.Add(this.btnListar);
@@ -214,6 +214,7 @@
             this.Controls.Add(this.dgvBarrio);
             this.Controls.Add(this.pictureBox1);
             this.Name = "frmListadoBarrio";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "frmListadoBarrio";
             this.Load += new System.EventHandler(this.frmListadoBarrio_Load);
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();

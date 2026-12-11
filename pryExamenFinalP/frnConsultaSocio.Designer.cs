@@ -223,7 +223,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(604, 353);
+            this.ClientSize = new System.Drawing.Size(604, 340);
             this.Controls.Add(this.lblNombre);
             this.Controls.Add(this.cmbNombre);
             this.Controls.Add(this.grbDtosCli);

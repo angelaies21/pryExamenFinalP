@@ -84,6 +84,7 @@
             this.acercaDelDesarrollladorDlSistemaToolStripMenuItem.Name = "acercaDelDesarrollladorDlSistemaToolStripMenuItem";
             this.acercaDelDesarrollladorDlSistemaToolStripMenuItem.Size = new System.Drawing.Size(266, 22);
             this.acercaDelDesarrollladorDlSistemaToolStripMenuItem.Text = "Acerca del desarrolllador dl sistema..";
+            this.acercaDelDesarrollladorDlSistemaToolStripMenuItem.Click += new System.EventHandler(this.acercaDelDesarrollladorDlSistemaToolStripMenuItem_Click);
             // 
             // saliToolStripMenuItem
             // 

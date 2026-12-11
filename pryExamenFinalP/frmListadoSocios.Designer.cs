@@ -31,19 +31,19 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmListadoSocios));
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.dgvSocios = new System.Windows.Forms.DataGridView();
-            this.btnListar = new System.Windows.Forms.Button();
             this.Column1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Column2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Column6 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.btnListar = new System.Windows.Forms.Button();
             this.grbTotales = new System.Windows.Forms.GroupBox();
-            this.lblMayDeu = new System.Windows.Forms.Label();
-            this.txtMayor = new System.Windows.Forms.TextBox();
-            this.lblMenDeu = new System.Windows.Forms.Label();
-            this.txtMenor = new System.Windows.Forms.TextBox();
-            this.lblPromDeu = new System.Windows.Forms.Label();
-            this.txtPromedio = new System.Windows.Forms.TextBox();
-            this.lblTotDeu = new System.Windows.Forms.Label();
             this.txtTotalDeuda = new System.Windows.Forms.TextBox();
+            this.lblTotDeu = new System.Windows.Forms.Label();
+            this.txtPromedio = new System.Windows.Forms.TextBox();
+            this.lblPromDeu = new System.Windows.Forms.Label();
+            this.txtMenor = new System.Windows.Forms.TextBox();
+            this.lblMenDeu = new System.Windows.Forms.Label();
+            this.txtMayor = new System.Windows.Forms.TextBox();
+            this.lblMayDeu = new System.Windows.Forms.Label();
             this.btnExportar = new System.Windows.Forms.Button();
             this.btnImprimir = new System.Windows.Forms.Button();
             this.sfdExportar = new System.Windows.Forms.SaveFileDialog();
@@ -76,17 +76,6 @@
             this.dgvSocios.Size = new System.Drawing.Size(467, 203);
             this.dgvSocios.TabIndex = 1;
             // 
-            // btnListar
-            // 
-            this.btnListar.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnListar.Location = new System.Drawing.Point(331, 435);
-            this.btnListar.Name = "btnListar";
-            this.btnListar.Size = new System.Drawing.Size(121, 32);
-            this.btnListar.TabIndex = 2;
-            this.btnListar.Text = "Listar";
-            this.btnListar.UseVisualStyleBackColor = true;
-            this.btnListar.Click += new System.EventHandler(this.btnListar_Click);
-            // 
             // Column1
             // 
             this.Column1.HeaderText = "DNI";
@@ -101,6 +90,17 @@
             // 
             this.Column6.HeaderText = "Deuda";
             this.Column6.Name = "Column6";
+            // 
+            // btnListar
+            // 
+            this.btnListar.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnListar.Location = new System.Drawing.Point(331, 435);
+            this.btnListar.Name = "btnListar";
+            this.btnListar.Size = new System.Drawing.Size(121, 32);
+            this.btnListar.TabIndex = 2;
+            this.btnListar.Text = "Listar";
+            this.btnListar.UseVisualStyleBackColor = true;
+            this.btnListar.Click += new System.EventHandler(this.btnListar_Click);
             // 
             // grbTotales
             // 
@@ -120,53 +120,12 @@
             this.grbTotales.TabStop = false;
             this.grbTotales.Text = "Totales";
             // 
-            // lblMayDeu
+            // txtTotalDeuda
             // 
-            this.lblMayDeu.AutoSize = true;
-            this.lblMayDeu.Location = new System.Drawing.Point(28, 32);
-            this.lblMayDeu.Name = "lblMayDeu";
-            this.lblMayDeu.Size = new System.Drawing.Size(69, 13);
-            this.lblMayDeu.TabIndex = 0;
-            this.lblMayDeu.Text = "Mayor deuda";
-            // 
-            // txtMayor
-            // 
-            this.txtMayor.Location = new System.Drawing.Point(128, 29);
-            this.txtMayor.Name = "txtMayor";
-            this.txtMayor.Size = new System.Drawing.Size(127, 20);
-            this.txtMayor.TabIndex = 1;
-            // 
-            // lblMenDeu
-            // 
-            this.lblMenDeu.AutoSize = true;
-            this.lblMenDeu.Location = new System.Drawing.Point(28, 69);
-            this.lblMenDeu.Name = "lblMenDeu";
-            this.lblMenDeu.Size = new System.Drawing.Size(72, 13);
-            this.lblMenDeu.TabIndex = 2;
-            this.lblMenDeu.Text = "Menor Deuda";
-            // 
-            // txtMenor
-            // 
-            this.txtMenor.Location = new System.Drawing.Point(128, 62);
-            this.txtMenor.Name = "txtMenor";
-            this.txtMenor.Size = new System.Drawing.Size(127, 20);
-            this.txtMenor.TabIndex = 3;
-            // 
-            // lblPromDeu
-            // 
-            this.lblPromDeu.AutoSize = true;
-            this.lblPromDeu.Location = new System.Drawing.Point(28, 100);
-            this.lblPromDeu.Name = "lblPromDeu";
-            this.lblPromDeu.Size = new System.Drawing.Size(84, 13);
-            this.lblPromDeu.TabIndex = 4;
-            this.lblPromDeu.Text = "Promedio deuda";
-            // 
-            // txtPromedio
-            // 
-            this.txtPromedio.Location = new System.Drawing.Point(128, 93);
-            this.txtPromedio.Name = "txtPromedio";
-            this.txtPromedio.Size = new System.Drawing.Size(127, 20);
-            this.txtPromedio.TabIndex = 5;
+            this.txtTotalDeuda.Location = new System.Drawing.Point(128, 128);
+            this.txtTotalDeuda.Name = "txtTotalDeuda";
+            this.txtTotalDeuda.Size = new System.Drawing.Size(127, 20);
+            this.txtTotalDeuda.TabIndex = 7;
             // 
             // lblTotDeu
             // 
@@ -177,12 +136,53 @@
             this.lblTotDeu.TabIndex = 6;
             this.lblTotDeu.Text = "Total deuda";
             // 
-            // txtTotalDeuda
+            // txtPromedio
             // 
-            this.txtTotalDeuda.Location = new System.Drawing.Point(128, 128);
-            this.txtTotalDeuda.Name = "txtTotalDeuda";
-            this.txtTotalDeuda.Size = new System.Drawing.Size(127, 20);
-            this.txtTotalDeuda.TabIndex = 7;
+            this.txtPromedio.Location = new System.Drawing.Point(128, 93);
+            this.txtPromedio.Name = "txtPromedio";
+            this.txtPromedio.Size = new System.Drawing.Size(127, 20);
+            this.txtPromedio.TabIndex = 5;
+            // 
+            // lblPromDeu
+            // 
+            this.lblPromDeu.AutoSize = true;
+            this.lblPromDeu.Location = new System.Drawing.Point(28, 100);
+            this.lblPromDeu.Name = "lblPromDeu";
+            this.lblPromDeu.Size = new System.Drawing.Size(84, 13);
+            this.lblPromDeu.TabIndex = 4;
+            this.lblPromDeu.Text = "Promedio deuda";
+            // 
+            // txtMenor
+            // 
+            this.txtMenor.Location = new System.Drawing.Point(128, 62);
+            this.txtMenor.Name = "txtMenor";
+            this.txtMenor.Size = new System.Drawing.Size(127, 20);
+            this.txtMenor.TabIndex = 3;
+            // 
+            // lblMenDeu
+            // 
+            this.lblMenDeu.AutoSize = true;
+            this.lblMenDeu.Location = new System.Drawing.Point(28, 69);
+            this.lblMenDeu.Name = "lblMenDeu";
+            this.lblMenDeu.Size = new System.Drawing.Size(72, 13);
+            this.lblMenDeu.TabIndex = 2;
+            this.lblMenDeu.Text = "Menor Deuda";
+            // 
+            // txtMayor
+            // 
+            this.txtMayor.Location = new System.Drawing.Point(128, 29);
+            this.txtMayor.Name = "txtMayor";
+            this.txtMayor.Size = new System.Drawing.Size(127, 20);
+            this.txtMayor.TabIndex = 1;
+            // 
+            // lblMayDeu
+            // 
+            this.lblMayDeu.AutoSize = true;
+            this.lblMayDeu.Location = new System.Drawing.Point(28, 32);
+            this.lblMayDeu.Name = "lblMayDeu";
+            this.lblMayDeu.Size = new System.Drawing.Size(69, 13);
+            this.lblMayDeu.TabIndex = 0;
+            this.lblMayDeu.Text = "Mayor deuda";
             // 
             // btnExportar
             // 
@@ -222,6 +222,7 @@
             this.Controls.Add(this.dgvSocios);
             this.Controls.Add(this.pictureBox1);
             this.Name = "frmListadoSocios";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Listado de todos los socios";
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvSocios)).EndInit();

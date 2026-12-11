@@ -59,7 +59,7 @@
             // 
             this.pictureBox1.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox1.Image")));
             this.pictureBox1.Location = new System.Drawing.Point(-3, -5);
-            this.pictureBox1.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.pictureBox1.Margin = new System.Windows.Forms.Padding(2);
             this.pictureBox1.Name = "pictureBox1";
             this.pictureBox1.Size = new System.Drawing.Size(488, 557);
             this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
@@ -231,7 +231,7 @@
             // 
             this.cmbAct.FormattingEnabled = true;
             this.cmbAct.Location = new System.Drawing.Point(206, 27);
-            this.cmbAct.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.cmbAct.Margin = new System.Windows.Forms.Padding(2);
             this.cmbAct.Name = "cmbAct";
             this.cmbAct.Size = new System.Drawing.Size(180, 21);
             this.cmbAct.TabIndex = 12;
@@ -244,7 +244,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(486, 552);
+            this.ClientSize = new System.Drawing.Size(487, 552);
             this.Controls.Add(this.cmbAct);
             this.Controls.Add(this.lblActividad);
             this.Controls.Add(this.btnImprimir);
@@ -253,8 +253,9 @@
             this.Controls.Add(this.btnListar);
             this.Controls.Add(this.dgvActividad);
             this.Controls.Add(this.pictureBox1);
-            this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.Margin = new System.Windows.Forms.Padding(2);
             this.Name = "frmListadoAct";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Listado de actividades";
             this.Load += new System.EventHandler(this.frmListadoAct_Load);
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
